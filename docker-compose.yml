@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      # This makes sure your code updates live without rebuilding the image
+      - .:/usr/src/app
+      # This prevents the local node_modules from overwriting the one in the container
+      - /usr/src/app/node_modules
+  db:
+    image: postgres:14
+    restart: always
+    environment:
+      - POSTGRES_USER=myuser
+      - POSTGRES_PASSWORD=mypassword
+    volumes:
+      # This is the line that makes the database data persistent
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
